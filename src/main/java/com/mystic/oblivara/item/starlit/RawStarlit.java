@@ -1,4 +1,9 @@
 package com.mystic.oblivara.item.starlit;
 
-public class RawStarlit {
+import net.minecraft.world.item.Item;
+
+public class RawStarlit extends Item {
+    public RawStarlit(Properties of) {
+        super(of);
+    }
 }

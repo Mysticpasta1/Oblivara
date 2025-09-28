@@ -1,4 +1,9 @@
 package com.mystic.oblivara.item.luminite;
 
-public class LuminiteIngot {
+import net.minecraft.world.item.Item;
+
+public class LuminiteIngot extends Item {
+    public LuminiteIngot(Properties of) {
+        super(of);
+    }
 }

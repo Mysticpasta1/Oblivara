@@ -11,8 +11,8 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
 public class ArmorInit {
-    public static final ArmorMaterial LUMINITE_ARMOR_MATERIAL = new BasicArmorMaterial("luminite", 47, new int[]{5, 7, 9, 5}, 25, SoundEvents.ARMOR_EQUIP_IRON, 6.0F, 0.5F, () -> Ingredient.of(ItemInit.LUMINITE_INGOT.get()));
-    public static final ArmorMaterial STARLIT_ARMOR_MATERIAL = new BasicArmorMaterial("starlit", 42, new int[]{4, 7, 8, 4}, 20, SoundEvents.ARMOR_EQUIP_IRON, 3.0F, 0.3F, () -> Ingredient.of(ItemInit.STARLIT_INGOT.get()));
+    public static final ArmorMaterial LUMINITE_ARMOR_MATERIAL = new BasicArmorMaterial("luminite", 47, new int[]{5, 7, 9, 5}, 25, SoundEvents.ARMOR_EQUIP_IRON, 6.0F, 0.5F,  new Lazy<>(() -> Ingredient.of(ItemInit.LUMINITE_INGOT.get())));
+    public static final ArmorMaterial STARLIT_ARMOR_MATERIAL = new BasicArmorMaterial("starlit", 42, new int[]{4, 7, 8, 4}, 20, SoundEvents.ARMOR_EQUIP_IRON, 3.0F, 0.3F, new Lazy<>(() -> Ingredient.of(ItemInit.STARLIT_INGOT.get())));
 
     private record BasicArmorMaterial(String name, int maxDamageFactor, int[] damageReductionAmountArray,
                                       int enchantability, SoundEvent soundEvent, float toughness,

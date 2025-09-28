@@ -1,4 +1,9 @@
 package com.mystic.oblivara.item.dye;
 
-public class BloomDye {
+import net.minecraft.world.item.Item;
+
+public class BloomDye extends Item {
+    public BloomDye(Properties of) {
+        super(of);
+    }
 }
