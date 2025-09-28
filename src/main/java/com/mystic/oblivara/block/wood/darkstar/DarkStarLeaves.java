@@ -1,4 +1,16 @@
 package com.mystic.oblivara.block.wood.darkstar;
 
-public class DarkStarLeaves {
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+
+public class DarkStarLeaves extends Block {
+    public DarkStarLeaves(Properties of) {
+        super(of
+                .sound(SoundType.GRASS)
+                .requiresCorrectToolForDrops()
+                .strength(0.8F)
+                .randomTicks()
+                .noOcclusion()
+        );
+    }
 }

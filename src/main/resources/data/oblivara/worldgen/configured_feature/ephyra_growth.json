@@ -1,0 +1,58 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 2,
+          "data": {
+            "Name": "oblivara:voidfern"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "oblivara:ephyra_bloom"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "oblivara:voidpetal"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "oblivara:ephyra_grass"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "oblivara:ephyra_tall_grass"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "oblivara:glowing_ephyra_grass"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "oblivara:glowing_ephyra_tall_grass"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "oblivara:ephyra_sprout"
+          }
+        }
+      ]
+    }
+  }
+}

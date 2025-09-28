@@ -1,4 +1,13 @@
 package com.mystic.oblivara.block.stones.bloomstone;
 
-public class CrackedBloomstone {
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+
+public class CrackedBloomstone extends Bloomstone {
+    public CrackedBloomstone(Properties of) {
+        super(of
+                .instrument(NoteBlockInstrument.BASEDRUM)
+                .requiresCorrectToolForDrops()
+                .strength(3.0F, 9.0F)
+        );
+    }
 }

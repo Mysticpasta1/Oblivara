@@ -1,4 +1,20 @@
 package com.mystic.oblivara.block.plants.ephyra;
 
-public class GlowingEphyraTallGrass {
+import net.minecraft.world.level.block.ComposterBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.material.MapColor;
+
+public class GlowingEphyraTallGrass extends EphyraTallGrass {
+    public GlowingEphyraTallGrass(Properties of) {
+        super(of
+                .sound(SoundType.GRASS)
+                .noCollission()
+                .ignitedByLava()
+                .mapColor(MapColor.COLOR_MAGENTA)
+                .strength(0.8f)
+                .replaceable()
+                .requiresCorrectToolForDrops()
+        );
+        ComposterBlock.COMPOSTABLES.put(this, 0.3f);
+    }
 }
