@@ -28,7 +28,9 @@
     ],
     [],
     [],
-    [],
+    [
+      "oblivara:starlight_tree_placed"
+    ],
     [],
     [
       "oblivara:luminite_placed",
@@ -37,7 +39,6 @@
     [],
     [],
     [
-      "oblivara:starlight_tree",
       "oblivara:ephyra_bonemeal"
     ],
     []

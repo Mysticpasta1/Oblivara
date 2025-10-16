@@ -2,6 +2,7 @@ package com.mystic.oblivara.init;
 
 import com.mystic.oblivara.Oblivara;
 import com.mystic.oblivara.item.LuminiteUpgradeTemplate;
+import com.mystic.oblivara.item.StarlitUpgradeTemplate;
 import com.mystic.oblivara.item.armor.luminite.LuminiteBoots;
 import com.mystic.oblivara.item.armor.luminite.LuminiteChestplate;
 import com.mystic.oblivara.item.armor.luminite.LuminiteHelmet;
@@ -98,6 +99,7 @@ public class ItemInit {
 
     //Upgrade Templates
     public static final RegistryObject<Item> LUMINITE_UPGRADE_TEMPLATE = registerItem("luminite_upgrade_template", () -> new LuminiteUpgradeTemplate(new Item.Properties()));
+    public static final RegistryObject<Item> STARLIT_UPGRADE_TEMPLATE = registerItem("starlit_upgrade_template", () -> new StarlitUpgradeTemplate(new Item.Properties()));
 
     public static <T extends Item> RegistryObject<T> registerItem(String name, Supplier<T> item) {
         var register = ITEMS.register(name, item);

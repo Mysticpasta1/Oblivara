@@ -5,6 +5,8 @@
   "compatibilityLevel": "JAVA_8",
   "refmap": "oblivara.refmap.json",
   "mixins": [
+    "ChorusFlowerBlockMixin",
+    "ChorusPlantBlockMixin"
   ],
   "client": [
   ],

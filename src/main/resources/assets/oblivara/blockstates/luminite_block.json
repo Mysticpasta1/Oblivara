@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "minecraft:block/luminite_block"
+    },
+    "lit=true": {
+      "model": "minecraft:block/lit_luminite_block"
+    }
+  }
+}

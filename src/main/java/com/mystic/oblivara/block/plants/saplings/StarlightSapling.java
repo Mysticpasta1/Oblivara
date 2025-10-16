@@ -34,20 +34,26 @@ public class StarlightSapling extends SaplingBlock {
     }
 
     @Override
+    public boolean canSurvive(BlockState blockState, LevelReader levelReader, BlockPos blockPos) {
+        BlockState below = levelReader.getBlockState(blockPos.below());
+        return below.is(BlockInit.EPHYRA.get());
+    }
+
+    @Override
     protected boolean mayPlaceOn(BlockState targetState, @NotNull BlockGetter worldIn, @NotNull BlockPos targetPos) {
         return targetState.is(BlockInit.EPHYRA.get());
     }
 
     private void growTree(ServerLevel level, ChunkGenerator generator, BlockPos targetPos, BlockState targetState, RandomSource random) {
         if (level.registryAccess().registry(Registries.CONFIGURED_FEATURE).isPresent()) {
-            ConfiguredFeature<?, ?> configuredStarlightTreeFeature = level.registryAccess().registry(Registries.CONFIGURED_FEATURE).get().get(ResourceLocation.fromNamespaceAndPath(Oblivara.MODID, "starlight_tree_configured"));
-            BlockState legacyTargetState = level.getFluidState(targetPos).createLegacyBlock();
+            ConfiguredFeature<?, ?> configuredStarlightTreeFeature = level.registryAccess().registry(Registries.CONFIGURED_FEATURE).get().get(ResourceLocation.fromNamespaceAndPath(Oblivara.MODID, "starlight_tree"));
+            BlockState airState = Blocks.AIR.defaultBlockState();
 
-            level.setBlock(targetPos, legacyTargetState, 4);
+            level.setBlock(targetPos, airState, 4);
             if (configuredStarlightTreeFeature != null) {
                 if (configuredStarlightTreeFeature.place(level, generator, random, targetPos)) {
-                    if (level.getBlockState(targetPos) == legacyTargetState) {
-                        level.sendBlockUpdated(targetPos, targetState, legacyTargetState, 2);
+                    if (level.getBlockState(targetPos) == airState) {
+                        level.sendBlockUpdated(targetPos, targetState, airState, 2);
                     }
                 } else {
                     level.setBlock(targetPos, targetState, 4);

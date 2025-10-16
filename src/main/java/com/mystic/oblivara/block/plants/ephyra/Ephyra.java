@@ -3,11 +3,13 @@ package com.mystic.oblivara.block.plants.ephyra;
 import com.mystic.oblivara.Oblivara;
 import com.mystic.oblivara.init.BlockInit;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.*;
@@ -16,6 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.RandomPatchConfiguration;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.minecraftforge.common.IPlantable;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -24,6 +27,20 @@ import java.util.Optional;
 public class Ephyra extends SpreadingEphyraBlock implements BonemealableBlock {
     public Ephyra(BlockBehaviour.Properties of) {
         super(of);
+    }
+
+    @Override
+    public boolean canSustainPlant(@NotNull BlockState state, @NotNull BlockGetter world, BlockPos pos, @NotNull Direction direction, IPlantable plantable) {
+        BlockState plantState = plantable.getPlant(world, pos.relative(direction));
+        if (plantState.getBlock() == Blocks.CHORUS_FLOWER || plantState.getBlock() == Blocks.CHORUS_PLANT || plantState.getBlock() == BlockInit.EPHYRA_SPROUT.get() ||
+            plantState.getBlock() == BlockInit.EPHYRA_GRASS.get() || plantState.getBlock() == BlockInit.GLOWING_EPHYRA_GRASS.get()
+                || plantState.getBlock() == BlockInit.EPHYRA_TALL_GRASS.get() || plantState.getBlock() == BlockInit.GLOWING_EPHYRA_TALL_GRASS.get()
+                || plantState.getBlock() == BlockInit.EPHYRA_BLOOM.get() || plantState.getBlock() == BlockInit.STARLIGHT_SAPLING.get()
+                ||  plantState.getBlock() == BlockInit.DARKSTAR_SAPLING.get()
+        ) {
+            return true;
+        }
+        return super.canSustainPlant(state, world, pos, direction, plantable);
     }
 
     public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, @NotNull BlockState blockState, boolean b) {

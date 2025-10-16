@@ -2,6 +2,7 @@ package com.mystic.oblivara.init;
 
 import com.mystic.oblivara.Oblivara;
 import com.mystic.oblivara.block.ores.luminite.LuminiteBlock;
+import com.mystic.oblivara.block.ores.luminite.LuminiteOre;
 import com.mystic.oblivara.block.ores.starlit.StarlitBlock;
 import com.mystic.oblivara.block.plants.VoidBerries;
 import com.mystic.oblivara.block.plants.VoidFern;
@@ -42,7 +43,7 @@ public class BlockInit {
     public static final WoodType STARLIGHT_WOOD_TYPE = WoodType.register(new WoodType("starlight", STARLIGHT_BLOCK_TYPE));
     public static final WoodType DARKSTAR_WOOD_TYPE = WoodType.register(new WoodType("darkstar", DARKSTAR_BLOCK_TYPE));
 
-    //Starlight Variants
+
     public static final RegistryObject<StarlightLeaves> STARLIGHT_LEAVES = registerBlock("starlight_leaves", () -> new StarlightLeaves(BlockBehaviour.Properties.of()));
     public static final RegistryObject<StarlightLog> STARLIGHT_LOG = registerBlock("starlight_log", () -> new StarlightLog(BlockBehaviour.Properties.of()));
     public static final RegistryObject<StrippedStarlightLog> STRIPPED_STARLIGHT_LOG = registerBlock("stripped_starlight_log", () -> new StrippedStarlightLog(BlockBehaviour.Properties.of()));
@@ -57,20 +58,19 @@ public class BlockInit {
                     .sound(SoundType.WOOD)
                     .requiresCorrectToolForDrops()
                     .strength(4.0F),
-            true, STARLIGHT_BLOCK_TYPE, STARLIGHT_WOOD_TYPE, 30, true
+            true, STARLIGHT_BLOCK_TYPE, false, STARLIGHT_WOOD_TYPE, 30, true
     );
 
     public static final RegistryObject<StarlightSapling> STARLIGHT_SAPLING = registerBlock("starlight_sapling", () ->
             new StarlightSapling(BlockBehaviour.Properties.copy(Blocks.OAK_SAPLING)));
 
-    //Darkstar Variants
     public static final RegistryObject<DarkStarLeaves> DARK_STAR_LEAVES = registerBlock("darkstar_leaves", () -> new DarkStarLeaves(BlockBehaviour.Properties.of()));
     public static final RegistryObject<DarkStarLog> DARKSTAR_LOG = registerBlock("darkstar_log", () -> new DarkStarLog(BlockBehaviour.Properties.of()));
     public static final RegistryObject<StrippedDarkStarLog> STRIPPED_DARKSTAR_LOG = registerBlock("stripped_darkstar_log", () -> new StrippedDarkStarLog(BlockBehaviour.Properties.of()));
     public static final RegistryObject<StandingSignBlock> DARKSTAR_SIGN = registerOnlyBlock("darkstar_sign", () -> new StandingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SIGN).strength(0.4f), DARKSTAR_WOOD_TYPE));
     public static final RegistryObject<WallSignBlock> DARKSTAR_WALL_SIGN = registerOnlyBlock("darkstar_wall_sign", () -> new WallSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_SIGN).strength(0.4f), DARKSTAR_WOOD_TYPE));
-    public static final RegistryObject<CeilingHangingSignBlock> DARKSTAR_HANGING_SIGN = registerBlock("darkstar_hanging_sign", () -> new CeilingHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_HANGING_SIGN).strength(0.4f), STARLIGHT_WOOD_TYPE));
-    public static final RegistryObject<WallHangingSignBlock> DARKSTAR_WALL_HANGING_SIGN = registerOnlyBlock("darkstar_wall_hanging_sign", () -> new WallHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN).strength(0.4f), STARLIGHT_WOOD_TYPE));
+    public static final RegistryObject<CeilingHangingSignBlock> DARKSTAR_HANGING_SIGN = registerBlock("darkstar_hanging_sign", () -> new CeilingHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_HANGING_SIGN).strength(0.4f), DARKSTAR_WOOD_TYPE));
+    public static final RegistryObject<WallHangingSignBlock> DARKSTAR_WALL_HANGING_SIGN = registerOnlyBlock("darkstar_wall_hanging_sign", () -> new WallHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN).strength(0.4f), DARKSTAR_WOOD_TYPE));
     public static final RegistryObject<DarkStarWood> DARKSTAR_WOOD = registerBlock("darkstar_wood", () -> new DarkStarWood(BlockBehaviour.Properties.of()));
     public static final RegistryObject<StrippedDarkStarWood> STRIPPED_DARKSTAR_WOOD = registerBlock("stripped_darkstar_wood", () -> new StrippedDarkStarWood(BlockBehaviour.Properties.of()));
     public static final BlockType DARKSTAR_PLANKS = registerBlockType("darkstar", DarkStarPlanks::new,
@@ -78,7 +78,7 @@ public class BlockInit {
                     .sound(SoundType.WOOD)
                     .requiresCorrectToolForDrops()
                     .strength(4.0F),
-            true, DARKSTAR_BLOCK_TYPE, DARKSTAR_WOOD_TYPE, 30, true
+            true, DARKSTAR_BLOCK_TYPE, false, DARKSTAR_WOOD_TYPE, 30, true
     );
 
     public static final RegistryObject<DarkStarSapling> DARKSTAR_SAPLING = registerBlock("darkstar_sapling", () ->
@@ -89,35 +89,35 @@ public class BlockInit {
                     .instrument(NoteBlockInstrument.BASEDRUM)
                     .requiresCorrectToolForDrops()
                     .strength(3.0F, 9.0F),
-            false, BlockSetType.STONE, null, 40, true
+            false, BlockSetType.STONE, true,null, 40, true
     );
 
     public static final BlockType COBBLED_BLOOMSTONE = registerBlockType("cobbled_bloomstone", CobbledBloomstone::new, BlockBehaviour.Properties.of()
                     .instrument(NoteBlockInstrument.BASEDRUM)
                     .requiresCorrectToolForDrops()
                     .strength(3.0F, 9.0F)
-            , false, BlockSetType.STONE, null, 40, true
+            , false, BlockSetType.STONE, true,null, 40, true
     );
 
     public static final BlockType CHISELED_BLOOMSTONE = registerBlockType("chiseled_bloomstone", ChiseledBloomstone::new, BlockBehaviour.Properties.of()
                     .instrument(NoteBlockInstrument.BASEDRUM)
                     .requiresCorrectToolForDrops()
                     .strength(3.0F, 9.0F)
-            , false, BlockSetType.STONE, null, 40, true
+            , false, BlockSetType.STONE, true,null, 40, true
     );
 
     public static final BlockType POLISHED_BLOOMSTONE = registerBlockType("polished_bloomstone", PolishedBloomstone::new, BlockBehaviour.Properties.of()
                     .instrument(NoteBlockInstrument.BASEDRUM)
                     .requiresCorrectToolForDrops()
                     .strength(3.0F, 9.0F),
-            false, BlockSetType.STONE, null, 40, true
+            false, BlockSetType.STONE, true, null, 40, true
     );
 
     public static final BlockType CRACKED_BLOOMSTONE = registerBlockType("cracked_bloomstone", CrackedBloomstone::new, BlockBehaviour.Properties.of()
                     .instrument(NoteBlockInstrument.BASEDRUM)
                     .requiresCorrectToolForDrops()
                     .strength(3.0F, 9.0F),
-            false, BlockSetType.STONE, null, 40, true
+            false, BlockSetType.STONE, true, null, 40, true
     );
 
     //Starcap Shroom Variants
@@ -150,7 +150,7 @@ public class BlockInit {
                     .strength(150f, 3600f)
                     .sound(SoundType.METAL)
                     .lightLevel(level -> 4),
-            false, BlockSetType.IRON, null, 40, false
+            false, BlockSetType.IRON, false, null, 40, false
     );
 
     public static final BlockType RAW_STARLIT = registerBlockType("raw_starlit", StarlitBlock::new, BlockBehaviour.Properties.of()
@@ -160,7 +160,7 @@ public class BlockInit {
                     .strength(150f, 3600f)
                     .sound(SoundType.METAL)
                     .lightLevel(level -> 4),
-            false, BlockSetType.IRON, null, 40, false
+            false, BlockSetType.IRON, false, null, 40, false
     );
 
     public static final RegistryObject<Block> STARLIT_ORE = registerBlock("starlit_ore", () -> new DropExperienceBlock(BlockBehaviour.Properties.of()
@@ -172,7 +172,6 @@ public class BlockInit {
 
     public static final RegistryObject<TorchBlock> STARLIT_TORCH = registerBlock("starlit_torch", () -> new TorchBlock(BlockBehaviour.Properties.copy(Blocks.TORCH).strength(90f, 1500f), ParticleTypes.END_ROD));
     public static final RegistryObject<WallTorchBlock> STARLIT_WALL_TORCH = registerOnlyBlock("starlit_wall_torch", () -> new WallTorchBlock(BlockBehaviour.Properties.copy(Blocks.TORCH).strength(90f, 1500f), ParticleTypes.END_ROD));
-    public static final RegistryObject<RedstoneLampBlock> STARLIT_LAMP = registerBlock("starlit_lamp", () -> new RedstoneLampBlock(BlockBehaviour.Properties.copy(Blocks.REDSTONE_LAMP).strength(90f, 3600f)));
     public static final RegistryObject<LanternBlock> STARLIT_LANTERN = registerBlock("starlit_lantern", () -> new LanternBlock(BlockBehaviour.Properties.copy(Blocks.LANTERN).strength(90f, 3600f)));
     public static final RegistryObject<ChainBlock> STARLIT_CHAIN = registerBlock("starlit_chain", () -> new ChainBlock(BlockBehaviour.Properties.copy(Blocks.CHAIN).strength(90f, 3600f)));
     public static final RegistryObject<IronBarsBlock> STARLIT_BARS = registerBlock("starlit_bars", () -> new IronBarsBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BARS).strength(90f, 3600f)));
@@ -185,37 +184,36 @@ public class BlockInit {
                     .strength(150f, 3600f)
                     .sound(SoundType.METAL)
                     .lightLevel(level -> 8),
-            false, BlockSetType.IRON, null, 40, false
+            true, BlockSetType.IRON, false, null, 40, false
     );
 
-    public static final BlockType RAW_LUMINITE = registerBlockType("raw_starlit", StarlitBlock::new, BlockBehaviour.Properties.of()
+    public static final BlockType RAW_LUMINITE = registerBlockType("raw_luminite", StarlitBlock::new, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.SAND)
                     .instrument(NoteBlockInstrument.IRON_XYLOPHONE)
                     .requiresCorrectToolForDrops()
                     .strength(150f, 3600f)
                     .sound(SoundType.METAL)
                     .lightLevel(level -> 8),
-            false, BlockSetType.IRON, null, 40, false
+            false, BlockSetType.IRON, false,null, 40, false
     );
 
-    public static final RegistryObject<Block> LUMINITE_ORE = registerBlock("luminite_ore", () -> new DropExperienceBlock(BlockBehaviour.Properties.of()
+    public static final RegistryObject<Block> LUMINITE_ORE = registerBlock("luminite_ore", () -> new LuminiteOre(BlockBehaviour.Properties.of()
             .sound(SoundType.STONE)
             .requiresCorrectToolForDrops()
             .strength(90f, 3600f)
             .lightLevel(level -> 8)
     ));
 
-    public static final RegistryObject<TorchBlock> LUMINITE_TORCH = registerBlock("lumiunite_torch", () -> new TorchBlock(BlockBehaviour.Properties.copy(Blocks.TORCH).strength(90f, 1500f), ParticleTypes.END_ROD));
+    public static final RegistryObject<TorchBlock> LUMINITE_TORCH = registerBlock("luminite_torch", () -> new TorchBlock(BlockBehaviour.Properties.copy(Blocks.TORCH).strength(90f, 1500f), ParticleTypes.END_ROD));
     public static final RegistryObject<WallTorchBlock> LUMINITE_WALL_TORCH = registerOnlyBlock("luminite_wall_torch", () -> new WallTorchBlock(BlockBehaviour.Properties.copy(Blocks.TORCH).strength(90f, 1500f), ParticleTypes.END_ROD));
-    public static final RegistryObject<RedstoneLampBlock> LUMINITE_LAMP = registerBlock("luminite_lamp", () -> new RedstoneLampBlock(BlockBehaviour.Properties.copy(Blocks.REDSTONE_LAMP).strength(90f, 3600)));
     public static final RegistryObject<LanternBlock> LUMINITE_LANTERN = registerBlock("luminite_lantern", () -> new LanternBlock(BlockBehaviour.Properties.copy(Blocks.LANTERN).strength(90f, 3600f)));
     public static final RegistryObject<ChainBlock> LUMINITE_CHAIN = registerBlock("luminite_chain", () -> new ChainBlock(BlockBehaviour.Properties.copy(Blocks.CHAIN).strength(90f, 3600f)));
     public static final RegistryObject<IronBarsBlock> LUMINITE_BARS = registerBlock("luminite_bars", () -> new IronBarsBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BARS).strength(90f, 3600f)));
 
-    private static <T extends Block> BlockType registerBlockType(String name, Function<BlockBehaviour.Properties, Block> block, BlockBehaviour.Properties properties, boolean genDoors, BlockSetType blockSetType, @Nullable WoodType woodType, int pTicksToStayPressed, boolean pArrowsCanPress) {
-        var blockBase = registerMainTabBlock(name + (woodType != null ? "_planks" : ""), () -> block.apply(properties), tRegistryObject -> () -> new BlockItem(tRegistryObject.get(), new Item.Properties()));
+    private static <T extends Block> BlockType registerBlockType(String name, Function<BlockBehaviour.Properties, Block> block, BlockBehaviour.Properties properties, boolean genDoors, BlockSetType blockSetType, boolean stoneType, @Nullable WoodType woodType, int pTicksToStayPressed, boolean pArrowsCanPress) {
+        var blockBase = registerMainTabBlock(name + (woodType != null ? "_planks" : stoneType ? "" : "block"), () -> block.apply(properties), tRegistryObject -> () -> new BlockItem(tRegistryObject.get(), new Item.Properties()));
         var blockSlab = registerMainTabBlock(name + "_slab", blockBase, block1 -> new SlabBlock(BlockBehaviour.Properties.copy(block1)), block2 -> new BlockItem(block2, new Item.Properties()));
-        var blockWall = woodType == null ? registerMainTabBlock(name + "_wall", blockBase, block1 -> new WallBlock(BlockBehaviour.Properties.copy(block1)), block2 -> new BlockItem(block2, new Item.Properties())) : null;
+        var blockWall = (woodType == null && stoneType) ? registerMainTabBlock(name + "_wall", blockBase, block1 -> new WallBlock(BlockBehaviour.Properties.copy(block1)), block2 -> new BlockItem(block2, new Item.Properties())) : null;
         var blockFence = woodType != null ? registerMainTabBlock(name + "_fence", blockBase, block1 -> new FenceBlock(BlockBehaviour.Properties.copy(block1)), block2 -> new BlockItem(block2, new Item.Properties())) : null;
         var blockGateBlock = woodType != null ? registerMainTabBlock(name + "_fence_gate", blockBase, block1 -> new FenceGateBlock(BlockBehaviour.Properties.copy(block1), woodType), block2 -> new BlockItem(block2, new Item.Properties())) : null;
         var blockStairs = registerMainTabBlock(name + "_stairs", blockBase, block1 -> new StairBlock(block1::defaultBlockState, BlockBehaviour.Properties.copy(block1)), block2 -> new BlockItem(block2, new Item.Properties()));
